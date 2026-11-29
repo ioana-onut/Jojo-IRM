@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1462.8572
     height: 824.00006
   m_ShowMode: 4
-  m_Title: Scene
+  m_Title: Game
   m_RootView: {fileID: 7}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -39,9 +39,9 @@ MonoBehaviour:
   m_Children: []
   m_Position:
     serializedVersion: 2
-    x: 267.42856
+    x: 265.14285
     y: 0
-    width: 881.1428
+    width: 883.4286
     height: 526.2857
   m_MinSize: {x: 202, y: 226}
   m_MaxSize: {x: 4002, y: 4026}
@@ -122,7 +122,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 267.42856
+    width: 265.14285
     height: 526.2857
   m_MinSize: {x: 51, y: 76}
   m_MaxSize: {x: 4001, y: 4026}
@@ -303,7 +303,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 78.28572
-    width: 266.42856
+    width: 264.14285
     height: 500.2857
   m_SerializedDataModeController:
     m_DataMode: 0
@@ -320,100 +320,16 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 1152.7144}
-      m_SelectedIDs:
-      - m_Data: 236814
+      scrollPos: {x: 0, y: 7040.7144}
+      m_SelectedIDs: []
       m_LastClickedID:
-        m_Data: 236814
+        m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -226924
-      - m_Data: -226612
-      - m_Data: -221644
-      - m_Data: -218288
-      - m_Data: -217976
-      - m_Data: -213012
-      - m_Data: -209276
-      - m_Data: -208964
-      - m_Data: -204000
-      - m_Data: -200542
-      - m_Data: -200220
-      - m_Data: -195190
-      - m_Data: -182940
-      - m_Data: -182628
-      - m_Data: -178080
-      - m_Data: -175198
-      - m_Data: -174886
-      - m_Data: -170338
-      - m_Data: -165020
-      - m_Data: -164708
-      - m_Data: -160156
-      - m_Data: -153786
-      - m_Data: -153474
-      - m_Data: -148922
-      - m_Data: -145694
-      - m_Data: -145382
-      - m_Data: -140830
-      - m_Data: -138340
-      - m_Data: -138028
-      - m_Data: -133480
-      - m_Data: -130736
-      - m_Data: -130424
-      - m_Data: -125872
-      - m_Data: -123224
-      - m_Data: -122912
-      - m_Data: -118360
-      - m_Data: -115886
-      - m_Data: -115574
-      - m_Data: -111022
-      - m_Data: -107634
-      - m_Data: -107322
-      - m_Data: -102774
-      - m_Data: -97786
-      - m_Data: -97474
-      - m_Data: -92920
-      - m_Data: -90146
-      - m_Data: -89834
-      - m_Data: -85280
-      - m_Data: -76094
-      - m_Data: -75782
-      - m_Data: -71224
-      - m_Data: -61642
-      - m_Data: -61330
-      - m_Data: -56780
-      - m_Data: -53902
-      - m_Data: -53590
-      - m_Data: -49040
-      - m_Data: -45594
-      - m_Data: -45272
-      - m_Data: -40722
-      - m_Data: -37350
-      - m_Data: -37028
-      - m_Data: -32412
-      - m_Data: -12414
-      - m_Data: -12084
-      - m_Data: -11142
-      - m_Data: -2226
-      - m_Data: -2224
-      - m_Data: -1340
-      - m_Data: 54188
-      - m_Data: 54200
-      - m_Data: 82024
-      - m_Data: 103008
-      - m_Data: 103660
-      - m_Data: 108222
-      - m_Data: 112024
-      - m_Data: 115898
-      - m_Data: 123618
-      - m_Data: 131282
-      - m_Data: 135114
-      - m_Data: 138946
-      - m_Data: 142818
-      - m_Data: 146686
-      - m_Data: 150522
-      - m_Data: 213076
-      - m_Data: 217256
-      - m_Data: 221434
-      - m_Data: 233720
+      - m_Data: -72002
+      - m_Data: -71882
+      - m_Data: -67052
+      - m_Data: 81802
+      - m_Data: 81828
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -488,7 +404,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 0
     m_Folders:
-    - Assets/#NVJOB Slender/Slender/Materials
+    - Assets/Materials
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -498,23 +414,21 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 53
   m_LastFolders:
-  - Assets/#NVJOB Slender/Slender/Materials
+  - Assets/Materials
   m_LastFoldersGridSize: 53
-  m_LastProjectPath: C:\Users\ruxan\Desktop\III\JOJO\Jojo-IRM\Unity_VR
+  m_LastProjectPath: C:\Users\ruxan\Desktop\III\IMR\bun\Jojo-IRM\Unity_VR
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 60}
     m_SelectedIDs:
-    - m_Data: 155398
+    - m_Data: 74314
     m_LastClickedID:
-      m_Data: 155398
+      m_Data: 74314
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51950
-    - m_Data: 155396
-    - m_Data: 155440
+    - m_Data: 74308
     - m_Data: 1000000000
     - m_Data: 2147483647
     m_RenameOverlay:
@@ -547,9 +461,7 @@ MonoBehaviour:
     m_SelectedIDs: []
     m_LastClickedID:
       m_Data: 0
-    m_ExpandedIDs:
-    - m_Data: 0
-    - m_Data: 51950
+    m_ExpandedIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -576,9 +488,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs:
-    - m_Data: 236814
-    m_LastClickedInstanceID: 236814
+    m_SelectedInstanceIDs: []
+    m_LastClickedInstanceID: 0
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 0
@@ -609,7 +520,7 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 0}
+    m_ScrollPosition: {x: 0, y: 16.285706}
     m_GridSize: 53
   m_SkipHiddenPackages: 0
   m_DirectoriesAreaWidth: 188.71431
@@ -685,9 +596,9 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 267.4286
+    x: 265.14288
     y: 78.28572
-    width: 879.1428
+    width: 881.4286
     height: 500.2857
   m_SerializedDataModeController:
     m_DataMode: 0
@@ -1203,9 +1114,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 1.7159884, y: 8.519904, z: -4.9901533}
+    m_Target: {x: -1.6712793, y: 2.2812052, z: -6.940665}
     speed: 2
-    m_Value: {x: 1.7159884, y: 8.519904, z: -4.9901533}
+    m_Value: {x: -1.6712793, y: 2.2812052, z: -6.940665}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1230,7 +1141,7 @@ MonoBehaviour:
         m_Value: 0
       m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.4}
       m_Pivot: {x: 0, y: 0, z: 0}
-      m_Size: {x: 0, y: 0}
+      m_Size: {x: 1, y: 1}
     yGrid:
       m_Fade:
         m_Target: 1
@@ -1251,13 +1162,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: 0.14835148, y: -0.85134447, z: 0.34323847, w: 0.3679615}
+    m_Target: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
     speed: 2
-    m_Value: {x: 0.14866653, y: -0.85104835, z: 0.34396744, w: 0.3678335}
+    m_Value: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_Size:
-    m_Target: 1.2372458
+    m_Target: 7.1331425
     speed: 2
-    m_Value: 1.2955453
+    m_Value: 7.1331425
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1312,10 +1223,10 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 267.4286
+    x: 265.14288
     y: 78.28572
-    width: 879.1428
-    height: 537.4286
+    width: 881.4286
+    height: 500.2857
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1335,7 +1246,7 @@ MonoBehaviour:
   m_ShowGizmos: 0
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
-  m_TargetSize: {x: 1538.5, y: 903.75}
+  m_TargetSize: {x: 1920, y: 1080}
   m_TextureFilterMode: 0
   m_TextureHideFlags: 61
   m_RenderIMGUI: 1
@@ -1350,10 +1261,10 @@ MonoBehaviour:
     m_VRangeLocked: 0
     hZoomLockedByDefault: 0
     vZoomLockedByDefault: 0
-    m_HBaseRangeMin: -439.57144
-    m_HBaseRangeMax: 439.57144
-    m_VBaseRangeMin: -258.2143
-    m_VBaseRangeMax: 258.2143
+    m_HBaseRangeMin: -548.5715
+    m_HBaseRangeMax: 548.5715
+    m_VBaseRangeMin: -308.57144
+    m_VBaseRangeMax: 308.57144
     m_HAllowExceedBaseRangeMin: 1
     m_HAllowExceedBaseRangeMax: 1
     m_VAllowExceedBaseRangeMin: 1
@@ -1371,23 +1282,23 @@ MonoBehaviour:
       serializedVersion: 2
       x: 0
       y: 21
-      width: 879.1428
-      height: 516.4286
-    m_Scale: {x: 0.99999994, y: 0.99999994}
-    m_Translation: {x: 439.5714, y: 258.2143}
+      width: 881.4286
+      height: 479.2857
+    m_Scale: {x: 0.7766203, y: 0.7766203}
+    m_Translation: {x: 440.7143, y: 239.64285}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -439.57144
-      y: -258.21432
-      width: 879.1429
-      height: 516.42865
+      x: -567.4772
+      y: -308.57144
+      width: 1134.9543
+      height: 617.1429
     m_MinimalGUI: 1
-  m_defaultScale: 0.99999994
-  m_LastWindowPixelSize: {x: 1538.5, y: 940.5}
+  m_defaultScale: 0.7766203
+  m_LastWindowPixelSize: {x: 1542.5, y: 875.5}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000000000000000000
