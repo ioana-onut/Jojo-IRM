@@ -421,6 +421,7 @@ GameObject:
   - component: {fileID: 135358902}
   - component: {fileID: 135358901}
   - component: {fileID: 135358900}
+  - component: {fileID: 135358904}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -618,7 +619,7 @@ Camera:
   m_GameObject: {fileID: 135358898}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: 1
   m_BackGroundColor: {r: 0, g: 0, b: 0, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -660,11 +661,73 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!45 &135358904
+Skybox:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135358898}
+  m_Enabled: 1
+  m_CustomSkybox: {fileID: 2100000, guid: 8df271db47599ff4e9402cae89b1884a, type: 2}
 --- !u!4 &138383831 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e883963ace2a38847952f4f54a37b1f8, type: 3}
   m_PrefabInstance: {fileID: 900685967}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &170550225
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 170550227}
+  - component: {fileID: 170550226}
+  m_Layer: 0
+  m_Name: SunriseController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &170550226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 170550225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de1761f89cf60e48b766d6f2d751908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SunriseController
+  episodeSkybox: {fileID: 135358904}
+  outsideLight: {fileID: 1932486194}
+  fillLight: {fileID: 1700470864}
+  shadowFigure: {fileID: 1399847161}
+  sunriseDuration: 15
+  outsideMorningColor: {r: 1, g: 0.8392157, b: 0.6784314, a: 1}
+  outsideMorningIntensity: 300
+  fillMorningColor: {r: 0.84705883, g: 0.7764706, b: 0.72156864, a: 1}
+  fillIntensityMultiplier: 1.5
+--- !u!4 &170550227
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 170550225}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.59104, y: 0, z: -8.64369}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &196805454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1177,7 +1240,19 @@ MonoBehaviour:
   outroFadeSeconds: 4
   onEpisodeEnd:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 170550226}
+        m_TargetAssemblyTypeName: SunriseController, Assembly-CSharp
+        m_MethodName: StartSunrise
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &527589143
 Transform:
   m_ObjectHideFlags: 0
@@ -3942,7 +4017,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1745555031
 Transform:
   m_ObjectHideFlags: 0
@@ -3952,7 +4027,7 @@ Transform:
   m_GameObject: {fileID: 1745555030}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -2.5495832, y: 10.94, z: -5.793357}
+  m_LocalPosition: {x: -2.06, y: 3.5, z: -5.66}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3983,7 +4058,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c1fdf5c9968a26044b07f4551aaa7e9a, type: 2}
+  - {fileID: 2100000, guid: 38893460115274f4d90d7e05d7f5fda5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4621,3 +4696,4 @@ SceneRoots:
   - {fileID: 525145204}
   - {fileID: 527589143}
   - {fileID: 528420277}
+  - {fileID: 170550227}
