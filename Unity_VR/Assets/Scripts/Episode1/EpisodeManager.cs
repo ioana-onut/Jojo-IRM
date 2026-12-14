@@ -22,6 +22,10 @@ public class EpisodeManager : MonoBehaviour
     public float episodeLength = 180f;
     [Tooltip("1 = episod complet. În Episodul 2 va fi controlat de puls.")]
     [Range(0f, 1f)] public float intensityScale = 1f;
+    [Tooltip("Viteza cronologiei (FearLoop o crește când jucătorul intră în panică).")]
+    public float timeScale = 1f;
+    [Tooltip("Frica jucătorului 0..1 (o setează FearLoop): inima bate mai tare și mai repede.")]
+    [Range(0f, 1f)] public float fear;
 
     [Header("Referințe")]
     public ShadowFigure shadow;
@@ -57,6 +61,14 @@ public class EpisodeManager : MonoBehaviour
     public float armEnd = 160f;
     public float tiltStart = 165f;
 
+    [Header("Animații speciale ale umbrei")]
+    [Tooltip("Starea din Animator care rulează când umbra apare în ușă (mâna pe toc, capul iese).")]
+    public string peekState = "Peek";
+    [Tooltip("Momentele (secunde) în care capul se smucește.")]
+    public float[] twitchTimes = { 100f, 128f };
+    public string twitchState = "Twitch";
+    public float twitchDuration = 3f;
+
     [Header("Sunete – fundal")]
     [Tooltip("Ton jos de fundal (loop, 2D), tot episodul, foarte încet.")]
     public AudioSource drone;
@@ -90,6 +102,8 @@ public class EpisodeManager : MonoBehaviour
     public AudioSource floorCreakSource;
     public AudioClip[] floorCreakClips;
     public float floorCreakInterval = 1.6f;
+    [Tooltip("Bifat = scârțâitul se aude exact când piciorul umbrei atinge podeaua.")]
+    public bool syncCreaksWithFeet = true;
 
     [Tooltip("Bătăi de inimă (loop, 2D – Spatial Blend 0).")]
     public AudioSource heartbeat;
@@ -109,6 +123,17 @@ public class EpisodeManager : MonoBehaviour
     public bool enableTilt = true;
     [Tooltip("Înclinare maximă, în grade. Ține-o mică (2–3) – rău de mișcare.")]
     public float tiltMaxDegrees = 3f;
+    [Tooltip("Plutirea: patul (de fapt tu) se ridică încet câțiva cm și se leagănă.")]
+    public bool enableFloat = true;
+    public float floatStart = 128f;
+    [Tooltip("Cât de sus plutești (m). Ține-o mică (3–8 cm) – rău de mișcare.")]
+    public float floatHeight = 0.06f;
+    [Tooltip("Înclinare ușoară spre picioare în timp ce plutești (grade).")]
+    public float floatPitch = 1.5f;
+    [Tooltip("Momentul căderii: o scurtă prăbușire de câțiva cm, cu bufnitură și vibrație.")]
+    public float dropTime = 158f;
+    public float dropDepth = 0.12f;
+    public AudioClip dropClip;
 
     [Header("Final")]
     [Tooltip("În câte secunde se sting sunetele după final.")]
@@ -122,10 +147,22 @@ public class EpisodeManager : MonoBehaviour
     bool _ended;
     float _outro = 1f;
     Quaternion _doorBase;
+    SleepBuzz _buzz;
     Vector3 _xrBasePos;
     Quaternion _xrBaseRot;
     AudioSource[] _loops;
     float[] _maxVol;
+
+    void OnEnable()  { if (shadow != null) shadow.Footstep += OnShadowFootstep; }
+    void OnDisable() { if (shadow != null) shadow.Footstep -= OnShadowFootstep; }
+
+    void OnShadowFootstep(Vector3 footPos)
+    {
+        if (!syncCreaksWithFeet || !playing || floorCreakSource == null || floorCreakClips == null || floorCreakClips.Length == 0) return;
+        floorCreakSource.transform.position = footPos;
+        var clip = floorCreakClips[Random.Range(0, floorCreakClips.Length)];
+        if (clip != null) floorCreakSource.PlayOneShot(clip, intensityScale * Random.Range(0.8f, 1f));
+    }
 
     void Start()
     {
@@ -167,7 +204,7 @@ public class EpisodeManager : MonoBehaviour
 
     void Update()
     {
-        if (playing) time += Time.deltaTime;
+        if (playing) time += Time.deltaTime * Mathf.Max(0f, timeScale);
         time = Mathf.Clamp(time, 0f, episodeLength);
 
         // Dacă slider-ul a fost tras (salt), nu redăm sunetele "sărite".
@@ -223,6 +260,15 @@ public class EpisodeManager : MonoBehaviour
             if (k > 0.3f) k = 0.3f + (k - 0.3f) * s;
             if (jumped) shadow.SnapIntensity(k); else shadow.SetIntensity(k);
 
+            if (!jumped)
+            {
+                if (Crossed(shadowAppearStart) && !string.IsNullOrEmpty(peekState))
+                    shadow.PlayState(peekState, 0.2f);
+                if (twitchTimes != null)
+                    foreach (var tt in twitchTimes)
+                        if (Crossed(tt)) shadow.PlayState(twitchState, 0.08f, twitchDuration);
+            }
+
             shadow.headTilt = Mathf.SmoothStep(0f, 1f, Ramp(t, headTiltStart, headTiltEnd));
             shadow.lean = Mathf.SmoothStep(0f, 1f, Ramp(t, leanStart, leanEnd)) * s;
             shadow.armReach = Mathf.SmoothStep(0f, 1f, Ramp(t, armStart, armEnd)) * s;
@@ -248,7 +294,9 @@ public class EpisodeManager : MonoBehaviour
         }
 
         // --- Scârțâit de podea la pașii umbrei ---
-        if (shadow != null && floorCreakSource != null && floorCreakClips != null && floorCreakClips.Length > 0)
+        // Implicit: sincronizat cu pașii din animație (evenimentul Footstep). Varianta veche, cu interval fix,
+        // rămâne doar dacă debifezi syncCreaksWithFeet.
+        if (!syncCreaksWithFeet && shadow != null && floorCreakSource != null && floorCreakClips != null && floorCreakClips.Length > 0)
         {
             floorCreakSource.transform.position = shadow.transform.position;
             if (shadow.IsWalking && !jumped)
@@ -264,8 +312,9 @@ public class EpisodeManager : MonoBehaviour
         }
 
         // --- Inimă, respirație, murmure ---
-        SetLoop(heartbeat, Ramp(t, heartbeatStart, heartbeatStart + 12f));
-        if (heartbeat != null) heartbeat.pitch = Mathf.Lerp(1f, 1.25f, Ramp(t, heartbeatStart, episodeLength) * s);
+        // inima: pornește la heartbeatStart, dar se aude și mai devreme dacă jucătorul se sperie
+        SetLoop(heartbeat, Mathf.Max(Ramp(t, heartbeatStart, heartbeatStart + 12f), fear * Ramp(t, shadowAppearStart, shadowAppearStart + 3f)));
+        if (heartbeat != null) heartbeat.pitch = Mathf.Lerp(1f, 1.25f, Ramp(t, heartbeatStart, episodeLength) * s) + 0.35f * fear;
 
         SetLoop(breathing, Ramp(t, breathingStart, breathingStart + 10f));
         if (breathing != null && shadow != null)
@@ -287,10 +336,36 @@ public class EpisodeManager : MonoBehaviour
             }
         }
 
-        // --- Plutire: o înclinare foarte ușoară a camerei ---
+        // --- Plutire: te ridici încet, apoi cazi scurt (factorul vestibulo-motor) ---
+        if ((enableTilt || enableFloat) && xrOrigin != null && playerHead != null)
+            xrOrigin.SetPositionAndRotation(_xrBasePos, _xrBaseRot);
+        if (enableFloat && xrOrigin != null && playerHead != null)
+        {
+            float env = Mathf.SmoothStep(0f, 1f, Ramp(t, floatStart, floatStart + 12f));
+            float bob = 1f + 0.25f * Mathf.Sin(t * 1.05f);
+            float y, pitch;
+            if (t < dropTime) { y = floatHeight * env * bob; pitch = floatPitch * env; }
+            else
+            {
+                float d = t - dropTime;
+                float atDrop = floatHeight * env * bob;
+                if (d < 0.25f) { float q = d / 0.25f; y = Mathf.Lerp(atDrop, -dropDepth, q * q); }
+                else y = Mathf.Lerp(-dropDepth, 0f, Mathf.SmoothStep(0f, 1f, (d - 0.25f) / 2.5f));
+                pitch = floatPitch * (1f - Mathf.Clamp01(d / 0.5f));
+            }
+            xrOrigin.position += Vector3.up * y * s;
+            Vector3 right = playerHead.right; right.y = 0f;
+            if (right.sqrMagnitude > 0.001f && Mathf.Abs(pitch) > 0.001f)
+                xrOrigin.RotateAround(playerHead.position, right.normalized, -pitch * s);
+            if (!jumped && Crossed(dropTime))
+            {
+                if (dropClip != null) AudioSource.PlayClipAtPoint(dropClip, playerHead.position + Vector3.down * 0.3f, 1f);
+                if (_buzz == null) _buzz = FindFirstObjectByType<SleepBuzz>();
+                if (_buzz != null) _buzz.Pulse(0.9f, 0.35f);
+            }
+        }
         if (enableTilt && xrOrigin != null && playerHead != null)
         {
-            xrOrigin.SetPositionAndRotation(_xrBasePos, _xrBaseRot);
             float amount = Ramp(t, tiltStart, tiltStart + 8f) * s;
             float roll = Mathf.Sin(t * 0.4f) * tiltMaxDegrees * amount;
             Vector3 fwd = playerHead.forward; fwd.y = 0f;
